@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <script>
+        // JavaScript สำหรับการจัดการข้อมูล
+        function editRow(rowId) {
+            const inputField = document.getElementById(`student-id-${rowId}`);
+            inputField.removeAttribute("readonly");
+            inputField.focus();
+        }
+
+        function deleteRow(rowId) {
+            document.getElementById(`row-${rowId}`).remove();
+        }
+
+        function addRow() {
+            const table = document.getElementById("student-table");
+            const newRow = table.insertRow(-1);
+            const newId = table.rows.length - 1;
+
+            newRow.id = `row-${newId}`;
+            newRow.innerHTML = `
+                <td><input type="text" id="student-id-${newId}" readonly></td>
+                <td>
+                    <button onclick="editRow(${newId})">Edit</button>
+                    <button onclick="deleteRow(${newId})">Delete</button>
+                </td>
+            `;
+        }
+    </script>
+</head>
+<body>
+    <h1>Home Page</h1>
+    <table id="student-table" border="1">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr id="row-1">
+                <td><input type="text" id="student-id-1" value="12345678" readonly></td>
+                <td>
+                    <button onclick="editRow(1)">Edit</button>
+                    <button onclick="deleteRow(1)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <button onclick="addRow()">Add Student ID</button>
+</body>
+</html>
